@@ -12,13 +12,13 @@ import mandala1Hymn5Verses from '../../data/mandalas/mandala-1/hymn-5/verses.jso
 import mandala1Hymn6Verses from '../../data/mandalas/mandala-1/hymn-6/verses.json'
 
 // Map of all mandala hymns
-const mandalaHymnsMap: Record<number, any[]> = {
+const mandalaHymnsMap: Record<number, typeof mandala1Hymns> = {
   1: mandala1Hymns,
   // 2-10: Add as src/data/mandalas/mandala-{n}/hymns.json
 }
 
 // Map of hymns with detailed verses
-const hymnVersesMap: Record<string, any> = {
+const hymnVersesMap: Record<string, Omit<typeof mandala1Hymn1Verses, "verses"> & { verses: Array<Omit<(typeof mandala1Hymn1Verses.verses)[number], "wordMeanings"> & { wordMeanings: Partial<Record<string, string>> }> }> = {
   '1-1': mandala1Hymn1Verses,
   '1-2': mandala1Hymn2Verses,
   '1-3': mandala1Hymn3Verses,
@@ -302,7 +302,7 @@ const HymnDetail = () => {
           
           {verseData && verseData.verses ? (
             <div className="space-y-8">
-              {verseData.verses.map((verse: any) => (
+              {verseData.verses.map((verse) => (
                 <div 
                   key={verse.number}
                   className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200"
@@ -365,7 +365,7 @@ const HymnDetail = () => {
                     {expandedVerses.has(verse.number) && (
                       <div className="mt-3 bg-white rounded-lg p-4 border border-amber-200">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {Object.entries(verse.wordMeanings).map(([word, meaning]: [string, any], idx) => (
+                          {Object.entries(verse.wordMeanings).map(([word, meaning], idx) => (
                             <div key={idx} className="flex items-start gap-2 p-2 bg-amber-50 rounded border border-amber-100">
                               <span className="font-bold text-amber-900 font-serif">{word}</span>
                               <span className="text-amber-600">→</span>

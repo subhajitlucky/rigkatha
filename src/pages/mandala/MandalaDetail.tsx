@@ -7,7 +7,7 @@ import HymnCard from '../../components/ui/HymnCard'
 import mandala1Hymns from '../../data/mandalas/mandala-1/hymns.json'
 
 // Map of all mandala hymns
-const mandalaHymnsMap: Record<number, any[]> = {
+const mandalaHymnsMap: Record<number, typeof mandala1Hymns> = {
   1: mandala1Hymns,
   // 2-10: Add as src/data/mandalas/mandala-{n}/hymns.json
 }
@@ -20,7 +20,7 @@ const MandalaDetail = () => {
   const mandala = mandalasData.find(m => m.number === mandalaNum)
   
   // Get hymns for this mandala
-  const hymns = mandalaHymnsMap[mandalaNum] || []
+  const hymns = useMemo(() => mandalaHymnsMap[mandalaNum] || [], [mandalaNum])
   
   // Search state
   const [searchQuery, setSearchQuery] = useState('')

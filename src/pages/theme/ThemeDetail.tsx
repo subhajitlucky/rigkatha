@@ -16,7 +16,7 @@ import rudraStormMercy from '../../data/stories/rudra/storm-mercy/story.json';
 import sarasvatiRiverKnowledge from '../../data/stories/sarasvati/river-knowledge/story.json';
 
 // Map story data by ID
-const storyDataMap: Record<string, any> = {
+const storyDataMap: Record<string, Pick<typeof agniWiseFish, "title" | "subtitle" | "deity" | "theme" | "readingTime" | "thumbnail" | "shloka"> & { panels: unknown[] }> = {
   'agni-wise-fish': agniWiseFish,
   'indra-battle-vritra': indraBattleVritra,
   'varuna-patient-crocodile': varunaPatientCrocodile,
@@ -52,7 +52,7 @@ export default function ThemeDetail() {
   const storyPreviews: StoryPreview[] = theme.stories
     .map((storyTitle: string) => {
       // Find the story data that matches this title
-      const storyEntry = Object.entries(storyDataMap).find(([_, storyData]) => 
+      const storyEntry = Object.entries(storyDataMap).find(([, storyData]) =>
         storyData.title === storyTitle
       );
 
